@@ -16,3 +16,5 @@ Design and rendering notes on generating crisp, single-letter-editable street le
 ## License
 
 MIT
+
+- [Bubble Letter Bezier Tension & Optical Kerning](https://fenglq02.github.io/opentype-svg-graffiti-notes/bubble-letter-bezier-spacing.html) — Notes on cubic handle ratios, counter sizing, and SVG stroke/fill layering.
