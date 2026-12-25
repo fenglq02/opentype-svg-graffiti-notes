@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bezier Tension & Optical Kerning for Bubble Graffiti Letters</title>
+  <meta name="description" content="Engineering notes on outer Bezier curve tension, readable inner counters, and SVG layering order for A–Z bubble graffiti lettering.">
+  <link rel="canonical" href="https://fenglq02.github.io/opentype-svg-graffiti-notes/bubble-letter-bezier-spacing.html">
+  <style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.68;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px 64px;background:#ffffff;}
+h1{font-size:1.95rem;line-height:1.25;margin-bottom:8px;color:#111827;}
+h2{font-size:1.3rem;margin-top:30px;color:#111827;border-bottom:1px solid #e5e7eb;padding-bottom:6px;}
+.meta{color:#6b7280;font-size:0.9rem;margin-bottom:24px;}
+a{color:#0f5132;text-decoration:underline;text-underline-offset:2px;}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:0.94rem;}
+th,td{border:1px solid #d1d5db;padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#f3f4f6;font-weight:600;}
+pre{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:0.86rem;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.9em;}
+ul,ol{padding-left:22px;}
+.nav{margin-top:36px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:0.92rem;color:#4b5563;}
+</style>
+</head>
+<body>
+  <article>
+    <h1>Bezier Curve Tension, Counter Sizing, and Optical Kerning for Bubble Graffiti SVG</h1>
+    <p class="meta">Published December 25, 2026 · Technical &amp; Field Reference</p>
+    
+<p>Bubble lettering looks effortless on a wall or sticker sheet, yet programmatic SVG rendering exposes every spacing mistake immediately. When constructing clean <a href="https://graffiti-maker.com/graffiti-letters/bubble/">bubble graffiti letters A to Z</a> in the browser, three geometric rules separate legible street-style wordmarks from muddy silhouettes: outer curve tension, inner counter sizing, and optical overlap kerning.</p>
+
+<h2>1. Controlling Outer Cubic Bezier Tension</h2>
+<p>Over-inflated handles flatten the shoulders of rounded glyphs like <code>B</code>, <code>D</code>, and <code>P</code> into generic rectangles. Placing control points between <code>0.55</code> and <code>0.62</code> of the segment half-span preserves a taut, pillowed arc while keeping adjacent curves tangent at extremum points (vertical or horizontal tangents).</p>
+
+<h2>2. Keeping Inner Counters Readable at Small Sizes</h2>
+<p>In thick-stroke bubble fonts, the negative space inside <code>A</code>, <code>B</code>, <code>E</code>, <code>O</code>, and <code>R</code> disappears first when exported for avatars, stickers, or mobile previews. A practical rule is to never collapse an inner counter below 14% of the outer glyph width before adding the outer border outline:</p>
+<table>
+  <thead>
+    <tr><th>Output Target</th><th>Recommended Outline Ratio</th><th>Counter Replacement Strategy</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Large poster / vinyl banner</td><td>6–9% of cap height</td><td>True hollow inner loop with subtle inner shadow</td></tr>
+    <tr><td>Die-cut sticker (3 in)</td><td>9–12% of cap height</td><td>Teardrop or crescent cutout stroke</td></tr>
+    <tr><td>Profile icon / thumbnail (128 px)</td><td>11–14% of cap height</td><td>Single bold slash or dot highlight to prevent fill collapse</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Optical Kerning With Controlled Overlap</h2>
+<p>Uniform metric spacing makes straight-stem letters (<code>H</code>, <code>I</code>, <code>M</code>) crowd visually while open letters (<code>L</code>, <code>T</code>, <code>V</code>, <code>Y</code>) leave awkward gaps. Applying negative tracking of <code>−0.06em</code> to <code>−0.10em</code> with per-pair offsets (allowing curved lobes to tuck slightly behind preceding outlines via explicit <code>z-index</code> / SVG draw order) produces cohesive word blocks without sacrificing first-letter readability.</p>
+
+<pre><code>// Example SVG layering order for crisp overlapping bubble glyphs
+&lt;g id="word-outline"&gt;...all thick dark outer strokes...&lt;/g&gt;
+&lt;g id="word-shadow"&gt;...offset 3D drop blocks...&lt;/g&gt;
+&lt;g id="word-fill"&gt;...gradient or solid inner fills...&lt;/g&gt;
+&lt;g id="word-highlights"&gt;...specular arcs on top-left shoulders...&lt;/g&gt;</code></pre>
+
+<p>Rendering every letter's dark outline layer underneath the full fill layer ensures strokes never slice unnaturally across neighboring letter faces—especially important for two-tone gradients and printable sticker outlines.</p>
+
+  </article>
+  <p class="nav">Part of <a href="https://fenglq02.github.io/opentype-svg-graffiti-notes/">OpenType SVG Graffiti Notes</a>.</p>
+</body>
+</html>
